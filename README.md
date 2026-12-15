@@ -27,7 +27,7 @@ docker compose exec web python manage.py createsuperuser          # admin panel 
 docker compose exec web python manage.py set_webhook https://updown.devlabs.uz/api/v1/bot/webhook/
 ```
 
-Compose PostgreSQL konteynerini yaratmaydi. `.env` dagi `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` va `DB_PASSWORD` ni mavjud server sozlamalariga moslang. PostgreSQL shu Docker hostida bo'lsa, `host.docker.internal` dan foydalaning; boshqa server bo'lsa `DB_HOST` ga uning manzili/IP sini yozing. PostgreSQL Docker tarmog'idan keladigan ulanishlarga ruxsat berishi (`listen_addresses`, `pg_hba.conf` va firewall) va ko'rsatilgan baza/foydalanuvchi oldindan mavjud bo'lishi kerak.
+Compose PostgreSQL konteynerini yaratmaydi. Serverdagi `/opt/postgres` Compose bilan birga ishlaganda, backend `shared_db_net` tarmog'i orqali `shared_postgres:5432` ga ulanadi. `.env` dagi `DB_NAME`, `DB_USER` va `DB_PASSWORD` ni UpDown uchun ajratilgan baza/foydalanuvchiga moslang; boshqa PostgreSQL host ishlatilsa, `DB_HOST` va `DB_PORT` ni moslang. PostgreSQL Docker tarmog'idan keladigan ulanishlarga ruxsat berishi (`listen_addresses`, `pg_hba.conf` va firewall) kerak.
 
 Tekshirish: `https://updown.devlabs.uz` (landing), `https://updown.devlabs.uz/api/v1/health/` (`{"status": "ok"}`),
 botga `/start` yuboring va kodni saytda kiriting.

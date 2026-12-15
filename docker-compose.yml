@@ -5,10 +5,13 @@ x-backend: &backend
   env_file: .env
   restart: unless-stopped
   environment: &backend-env
-    DB_HOST: ${DB_HOST:-host.docker.internal}
+    DB_HOST: ${DB_HOST:-shared_postgres}
     DB_PORT: ${DB_PORT:-5432}
     REDIS_URL: redis://redis:6379/0
     DEBUG: "false"
+  networks:
+    - default
+    - shared_db_net
   extra_hosts:
     - "host.docker.internal:host-gateway"
 
@@ -87,3 +90,7 @@ volumes:
   static:
   caddy_data:
   caddy_config:
+
+networks:
+  shared_db_net:
+    external: true
