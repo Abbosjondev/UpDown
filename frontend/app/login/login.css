@@ -1,0 +1,53 @@
+/* Kirish sahifasi: toza oq fon, markazda logotip, katta sarlavha va 6 ta kod katakchasi */
+.sign{--ink:#0E1726;--line:#D7DBE0;position:relative;min-height:100vh;min-height:100dvh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:72px 20px 56px;
+  background:radial-gradient(560px 340px at 50% 16%,rgba(1,100,250,.07),transparent 70%),#fff;color:var(--ink)}
+.sign-box{width:min(440px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;animation:sign-in .5s cubic-bezier(.2,.7,.2,1) both}
+
+.sign-back{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;color:#5C6369;font-size:14px;font-weight:500;transition:color .15s,background .15s}
+.sign-back:hover{color:var(--ink);background:#F4F7FA}
+.sign-back svg{width:18px;height:18px}
+
+.sign-logo{display:block;width:76px;height:76px;border-radius:22px;box-shadow:0 12px 30px rgba(1,100,250,.30)}
+.sign h1{margin:30px 0 0;font-size:clamp(30px,8vw,40px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.sign-lead{margin:16px 0 0;max-width:360px;font-size:16px;line-height:1.65;color:#4A5563;text-wrap:balance}
+.sign-lead a,.sign-lead b{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.sign-lead a:hover{color:#0164FA}
+
+/* Kod katakchalari: ko'rinmas input ustida yotadi, kataklar faqat ko'rsatish uchun */
+.sign-otp{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,2.2vw,12px);width:min(360px,100%);margin-top:36px}
+.sign-otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:text;z-index:1}
+.sign-otp span{display:grid;place-items:center;height:clamp(56px,16vw,68px);box-sizing:border-box;border:2px solid var(--line);border-radius:16px;background:#fff;
+  font:600 28px 'JetBrains Mono',monospace;transition:border-color .15s,box-shadow .15s,background .15s}
+.sign-otp span:not(:empty){border-color:#9AA4B2}
+.sign-otp:focus-within span.cur{border-color:var(--ink);box-shadow:0 0 0 4px rgba(14,23,38,.08)}
+.sign-otp:focus-within span.cur:empty::after{content:"";width:2px;height:30px;border-radius:1px;background:var(--ink);animation:sign-caret 1s steps(1) infinite}
+.sign-otp input:disabled~span{opacity:.55}
+.sign-otp.bad{animation:sign-shake .4s}
+.sign-otp.bad span{border-color:#D9383A;background:#FFF6F6}
+.sign-otp.bad:focus-within span.cur{border-color:#D9383A;box-shadow:0 0 0 4px rgba(217,56,58,.10)}
+
+.sign-status{min-height:44px;margin-top:20px;display:grid;place-items:center}
+.sign-error{margin:0;color:#B42318;font-size:14px;font-weight:500}
+.sign-spin{width:24px;height:24px;border:2.5px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sign-turn .7s linear infinite}
+
+.sign-alt{margin-top:4px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:#4A5563;font:500 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;transition:color .15s,background .15s}
+.sign-alt:hover{color:var(--ink);background:#F4F7FA}
+
+/* Parol bilan kirish */
+.sign-form{display:grid;gap:14px;width:min(360px,100%);margin-top:32px;text-align:left}
+.sign-form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#2A3441}
+.sign-form input{width:100%;box-sizing:border-box;min-height:52px;padding:0 16px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font:500 16px 'Plus Jakarta Sans',sans-serif;transition:border-color .15s,box-shadow .15s}
+.sign-form input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(14,23,38,.08)}
+.sign-form button{min-height:52px;margin-top:4px;border:0;border-radius:16px;background:var(--ink);color:#fff;font:700 16px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .15s,transform .1s}
+.sign-form button:hover:not(:disabled){background:#1C2A40}
+.sign-form button:active:not(:disabled){transform:scale(.99)}
+.sign-form button:disabled{opacity:.6;cursor:default}
+
+.sign a:focus-visible,.sign button:focus-visible{outline:3px solid rgba(1,100,250,.45);outline-offset:2px}
+
+@keyframes sign-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sign-caret{50%{opacity:0}}
+@keyframes sign-turn{to{transform:rotate(360deg)}}
+@keyframes sign-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.sign-box,.sign-otp.bad,.sign-spin,.sign-otp span::after{animation:none!important}}
+@media (max-width:380px){.sign-otp span{border-radius:12px;font-size:24px}}

@@ -1,0 +1,32 @@
+# Agar serverda Caddy o'rniga nginx ishlatilsa (TLS: certbot --nginx -d updown.devlabs.uz).
+# docker-compose.yml dan `caddy` xizmatini olib tashlab, web/frontend portlarini 127.0.0.1 ga oching:
+#   web:      ports: ["127.0.0.1:8000:8000"]
+#   frontend: ports: ["127.0.0.1:3000:3000"]
+# Django statik fayllari: `docker compose cp web:/app/staticfiles /var/www/updown-static` (yoki volume yo'li).
+server {
+    listen 443 ssl http2;
+    server_name updown.devlabs.uz;
+    # ssl_certificate ... (certbot qo'shadi)
+
+    client_max_body_size 1m;
+    add_header Strict-Transport-Security "max-age=2592000" always;
+    add_header X-Content-Type-Options nosniff always;
+
+    location ~ ^/(api|admin)(/|$) {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        # Backend NUM_PROXIES=1: bu sarlavhaning OXIRGI qiymati mijoz IP si deb olinadi
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+    location /static/ { alias /var/www/updown-static/; expires 7d; }
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+server { listen 80; server_name updown.devlabs.uz; return 301 https://$host$request_uri; }

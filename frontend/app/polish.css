@@ -1,0 +1,168 @@
+/* ===== Animatsiyalar (avval e'lon qilinmagan rise/sweep/shake ham shu yerda) ===== */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes ping{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.4)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes okpulse{0%{box-shadow:0 0 0 0 rgba(79,174,78,.45)}100%{box-shadow:0 0 0 16px rgba(79,174,78,0)}}
+@keyframes badpulse{0%{box-shadow:0 0 0 0 rgba(217,56,58,.45)}100%{box-shadow:0 0 0 16px rgba(217,56,58,0)}}
+@keyframes needle{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(30deg)}}
+@keyframes caret{50%{opacity:0}}
+@keyframes fadeText{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+.rv.on{opacity:1;transform:none}
+.in{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+
+/* ===== Illyustratsiyalar ===== */
+.art{display:block;max-width:100%;height:auto;overflow:visible}
+.art .bob{animation:bob 3.6s ease-in-out infinite}
+.art .blink{animation:blink 1.8s ease-in-out infinite}.art .blink.b2{animation-delay:.9s}
+.art .draw{stroke-dasharray:140;animation:draw 1.6s ease-out both}
+.art .bar{transform-box:fill-box;transform-origin:bottom;animation:grow .5s both;animation-delay:calc(var(--i)*60ms + .2s)}
+.art .caret{animation:caret 1s steps(1) infinite}
+.art .needle{transform-origin:60px 40px;animation:needle 3s ease-in-out infinite}
+.art .sweep{transform-box:view-box;transform-origin:200px 200px;animation:turn 7s linear infinite}
+.art .blip{transform-box:fill-box;transform-origin:center;animation:ping 2.8s ease-out infinite;animation-delay:calc(var(--i)*.55s)}
+
+/* ===== Skeleton ===== */
+.sk{background:linear-gradient(100deg,#EBF0F5 30%,#F7FAFD 50%,#EBF0F5 70%);background-size:220% 100%;animation:shine 1.5s ease-in-out infinite}
+.skel{display:grid;gap:16px}
+.skel .metrics{margin:0}
+.skel-list{display:grid;gap:8px;max-width:820px;margin:0 auto}
+.skel-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.skel-detail{display:grid;gap:16px;margin-top:8px}
+.tile.skel{gap:14px}
+.progress{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;color:var(--mute);font-size:14px;animation:fadeText .3s both}
+.pdot{width:8px;height:8px;border-radius:50%;background:var(--tg);position:relative}
+.pdot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--tg);animation:ping 1.2s ease-out infinite}
+
+/* ===== Natija kartasi ===== */
+.out .res{max-width:820px;margin:28px auto 0;padding:24px;text-align:left;display:grid;gap:16px}
+.out .res.result{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.res.bad{animation:shake .4s 1}
+.rhead{display:flex;align-items:center;gap:14px}
+.rhead .fav{width:48px;height:48px;border-radius:14px}
+.verdict{font-size:clamp(18px,3.4vw,24px);font-weight:700;letter-spacing:-.4px;line-height:1.2}
+.rhead p{color:var(--mute);font-size:14px;margin-top:2px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.result .m{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms + 120ms);transition:translate .2s,box-shadow .2s}
+.result .m:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(23,33,43,.08)}
+.m.t-good b{color:#2F7D2E}.m.t-warn b{color:#8A5300}.m.t-bad b{color:#B42318}
+.m.t-good .i{background:#E3F5DC;color:#2F7D2E}.m.t-warn .i{background:#FFF0D1;color:#8A5300}.m.t-bad .i{background:#FDE4E1;color:#B42318}
+.hintbox{display:flex;gap:10px;align-items:flex-start;background:#FFF8E6;border:1px solid #F5E2A8;color:#6B4A00;border-radius:10px;padding:12px 14px;font-size:14px}
+.hintbox .i{width:18px;height:18px;margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions .btn{min-height:40px;font-size:14px;padding:0 16px}
+.empty-state{justify-items:center;text-align:center!important;gap:8px!important}
+.empty-state h3{font-size:20px;font-weight:700}
+.empty-state p{color:var(--mute);max-width:420px}
+.empty-state .ex{margin-top:8px}
+
+/* ===== Badge ===== */
+.badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.badge .i{width:15px;height:15px;stroke-width:2.4}
+.badge.UP .i,.badge.DOWN .i{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.badge.big{font-size:14px;padding:7px 14px}
+.badge.PENDING{color:#5C6369}
+
+/* ===== Boshlang'ich ekran: radar va suzuvchi kartalar ===== */
+.screen>*{z-index:1}.screen .out{position:relative}
+.hero-bg{position:absolute;inset:0;z-index:0!important;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hero-bg .radar{position:absolute;left:50%;top:44%;width:min(980px,130vw);transform:translate(-50%,-50%);opacity:.7}
+.float{position:absolute;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 13px 'JetBrains Mono',monospace;color:var(--ink-2);box-shadow:0 8px 24px rgba(23,33,43,.09);animation:floaty 6s ease-in-out infinite}
+.float .i{width:16px;height:16px;color:var(--tg)}
+.float.f1{left:9%;top:24%}.float.f1 .i{color:#2F7D2E}
+.float.f2{right:10%;top:30%;animation-delay:-2s}
+.float.f3{left:13%;bottom:26%;animation-delay:-4s}.float.f3 .i{color:#5B34C9}
+.float.f4{right:12%;bottom:22%;animation-delay:-1s}
+@media (max-width:1100px){.float{display:none}}
+.screen:has(.res,.error) .hero-bg{opacity:.35}
+
+/* ===== Qanday ishlaydi ===== */
+.how{max-width:1040px;margin:0 auto;padding:clamp(48px,8vw,88px) 16px 0;text-align:center}
+.how ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;counter-reset:s}
+.how li{position:relative;display:grid;justify-items:center;gap:8px;padding:24px 20px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(#fff,#F8FBFE);transition:translate .25s,box-shadow .25s,border-color .25s}
+.how li:hover{translate:0 -4px;border-color:#9FCBEA;box-shadow:0 14px 30px rgba(34,158,217,.14)}
+.how .sn{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--tg);color:#fff}
+.how .sn .i{width:18px;height:18px}
+.how h3{font-size:18px;font-weight:700;margin-top:4px}
+.how p{color:var(--mute);font-size:15px;max-width:280px;text-wrap:balance}
+
+/* ===== Ommaviy ro'yxat va statistika ===== */
+.board details{transition:box-shadow .2s,border-color .2s}
+.board details:hover{border-color:#9FCBEA}
+.board details[open]{box-shadow:0 8px 24px rgba(23,33,43,.08);border-color:#9FCBEA}
+.board summary::-webkit-details-marker{display:none}
+.board summary>.i:last-child{width:18px;height:18px;color:var(--mute);transition:rotate .2s}
+.board details[open] summary>.i:last-child{rotate:180deg}
+.board details[open] .more{animation:rise .3s both}
+.board .none{display:grid;justify-items:center;gap:12px;padding:16px 0 8px;text-align:center;color:var(--mute)}
+.stats dl div{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms);transition:translate .2s,box-shadow .2s}
+.stats dl div:hover{translate:0 -2px;box-shadow:0 6px 16px rgba(23,33,43,.07)}
+.st-ok dt .i{color:#2F7D2E}.st-fail dt .i{color:#B42318}.st-gauge dt .i{color:#5B34C9}.st-globe dt .i{color:#0B7A6F}
+
+/* ===== Dashboard ===== */
+.tile:hover{translate:0 -3px;box-shadow:0 12px 28px rgba(23,33,43,.10)}
+.tile .mute{display:flex;align-items:center;gap:6px}.tile .mute .i{width:14px;height:14px}
+.bars i{transform-origin:bottom;animation:grow .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*18ms)}
+.hero:not(.alert) .orb{color:#2F7D2E;animation:okpulse 2.4s ease-out infinite}
+.hero.alert .orb{color:#B42318;animation:badpulse 1.6s ease-out infinite}
+.hero .orb .i{width:24px;height:24px;stroke-width:2.6}
+.empty{gap:8px;padding:24px 16px;text-align:center}
+.empty h3{font-size:20px;font-weight:700}
+.empty p{max-width:380px}
+.empty button{margin-top:8px}
+.backlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--mute);font-weight:500;transition:color .15s,translate .15s}
+.backlink:hover{color:var(--ink);translate:-2px 0}
+.backlink .i{width:18px;height:18px}
+main button:not(.btn) .i{width:18px;height:18px}
+main button:not(.btn):not(:disabled):hover{translate:0 -1px;box-shadow:0 4px 12px rgba(31,118,194,.18)}
+
+/* ===== Umumiy mikro-interaksiyalar ===== */
+.btn:not(:disabled):active,main button:not(:disabled):active,.chip:active{transform:scale(.97)}
+.chip{transition:background .15s,border-color .15s,translate .15s}
+.chip:hover{border-color:var(--tg);translate:0 -1px}
+.sb .btn .i{transition:transform .2s}.sb .btn:not(:disabled):hover .i{transform:scale(1.15) rotate(-8deg)}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .art *,.float,.hero .orb,.bars i,.in,.result,.result .m,.stats dl div,.pdot::after{animation:none!important}
+}
+
+/* ===== Qidiruv satri: dizayndagi aylanuvchi nurli halqa ===== */
+.sb,.sb:focus-within{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:999px;background:transparent;padding:9px 9px 9px 27px;box-shadow:none;filter:drop-shadow(0 6px 18px rgba(42,171,238,.28))}
+.sb::before,.sb:focus-within::before{display:block;content:"";position:absolute;inset:auto;left:50%;top:50%;width:130%;aspect-ratio:1/1;z-index:-2;
+  background:conic-gradient(from 0deg,#C5DFF3 0%,#2AABEE 18%,#00D4FF 32%,#1F76C2 46%,#6A7BFF 58%,#A5E8FF 70%,#C5DFF3 84%,#C5DFF3 100%);animation:ringspin 4.5s linear infinite}
+.sb:focus-within::before,.sb.busy::before{animation-duration:1.4s}
+.sb::after{display:block;content:"";position:absolute;inset:3px;border-radius:999px;background:#fff;z-index:-1}
+.sb:focus-within{filter:drop-shadow(0 8px 26px rgba(42,171,238,.5))}
+.sb .btn{border-radius:999px}
+@media (max-width:560px){.sb,.sb:focus-within{border-radius:28px}.sb::after{border-radius:25px}}
+@media (prefers-reduced-motion:reduce){.sb::before,.sb:focus-within::before{animation:none;transform:translate(-50%,-50%)}}
+
+/* natija chiqqanda bezaklar chetga chiqadi */
+.screen:has(.res) .float{display:none}
+.hero-bg .radar{opacity:.55}
+
+/* main ichidagi chip'lar `main button:not(.btn)` bilan to'q ko'k bo'lib ketmasin */
+main button.chip,main button.chip:not(:disabled):hover{background:#fff;color:var(--ink);border:1px solid var(--line);min-height:36px;padding:0 14px;font:500 14px 'Plus Jakarta Sans',sans-serif;gap:6px;box-shadow:none}
+main button.chip:not(:disabled):hover{border-color:var(--tg);background:#F4F9FD;translate:0 -1px}
+/* tile: holat nishoni va tugma bir qatorda */
+.tile{grid-template-columns:minmax(0,1fr)}
+.tile .row.between{gap:8px}
+.tile .row.between button{min-height:38px;padding:0 14px;font-size:14px;white-space:nowrap}
+
+/* Brend belgisi (header va footer) */
+.brandmark{display:block;width:36px;height:36px;border-radius:10px}
+/* Kirgan foydalanuvchi: landing serverda chiziladi, lekin ko'rinmasin (layout.tsx dagi data-auth belgisi) */
+html[data-auth] .landing{visibility:hidden}
+/* Tor ekranda header bir qatorda qolsin: ikonkaning o'zida "UP DOWN" yozuvi bor, nom faqat ekran o'qiydigan qurilmalar uchun */
+@media (max-width:420px){.brandname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* "bepul" va "tekshiring" orasi yopishib qolmasin (qiya Caveat harfi bo'shliqni yeb qo'yardi) */
+[data-lang=uz] .fr{margin-right:.2em}

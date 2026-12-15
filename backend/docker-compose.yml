@@ -1,0 +1,21 @@
+# Lokal ishlab chiqish uchun Redis va PostgreSQL:   docker compose up -d
+# .env da:  REDIS_URL=redis://localhost:6379/0   va (ixtiyoriy) DB_NAME=uptime DB_USER=uptime DB_PASSWORD=uptime
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: uptime
+      POSTGRES_USER: uptime
+      POSTGRES_PASSWORD: uptime
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

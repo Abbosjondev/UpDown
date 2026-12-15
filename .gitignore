@@ -1,0 +1,8 @@
+.env
+geoip/
+__pycache__/
+*.pyc
+node_modules/
+.next/
+db.sqlite3
+staticfiles/
