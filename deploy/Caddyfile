@@ -1,28 +1,8 @@
-{$SITE_DOMAIN} {
-	encode zstd gzip
-
-	header {
-		Strict-Transport-Security "max-age=2592000"
-		X-Content-Type-Options "nosniff"
-		X-Frame-Options "DENY"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		-Server
-	}
-
-	# Django: API, admin panel
-	@backend path /api/* /admin /admin/*
-	handle @backend {
-		reverse_proxy web:8000
-	}
-
-	# Django statik fayllari (admin uchun), volume: static -> /srv/static
+:80 {
 	handle /static/* {
 		root * /srv
 		file_server
 	}
 
-	# Qolgani - Next.js
-	handle {
-		reverse_proxy frontend:3000
-	}
+	respond 404
 }

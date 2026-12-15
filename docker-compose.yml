@@ -29,6 +29,7 @@ services:
 
   web:
     <<: *backend
+    ports: ["127.0.0.1:18000:8000"]
     command: >
       sh -c "python manage.py migrate --noinput &&
              python manage.py collectstatic --noinput &&
@@ -70,13 +71,12 @@ services:
         NEXT_PUBLIC_PRIVACY_URL: ${NEXT_PUBLIC_PRIVACY_URL:-}
         NEXT_PUBLIC_LICENSE: ${NEXT_PUBLIC_LICENSE:-}
     restart: unless-stopped
+    ports: ["127.0.0.1:13000:3000"]
 
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
-    ports: ["80:80", "443:443", "443:443/udp"]
-    environment:
-      SITE_DOMAIN: ${SITE_DOMAIN}
+    ports: ["127.0.0.1:8082:80"]
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - static:/srv/static:ro

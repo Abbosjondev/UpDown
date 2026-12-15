@@ -10,14 +10,15 @@ Bir domen (`https://updown.devlabs.uz`) ostida ikki qism:
 Caddy ular oldida turadi, TLS (Let's Encrypt)ni o'zi oladi. Frontend API ga o'sha origin orqali murojaat qiladi — CORS kerak emas.
 
 ```
-Brauzer ──▶ Caddy ─┬─▶ frontend (Next.js :3000)
-                   └─▶ web (gunicorn :8000) ◀─▶ mavjud PostgreSQL
-Telegram ─webhook─▶ web                      ◀─▶ Redis ◀─ worker (Celery) ◀─ beat
+Brauzer ──▶ host Caddy (TLS) ──▶ frontend (Next.js :13000)
+                         ├────▶ web (gunicorn :18000) ◀─▶ shared PostgreSQL
+                         └────▶ Caddy (static :8082)
+Telegram ─webhook────────────────▶ web          ◀─▶ Redis ◀─ worker ◀─ beat
 ```
 
 ## Production joylash (Docker)
 
-Server talabi: Docker + Compose plugin, mavjud PostgreSQL serveri, 80/443 portlar bo'sh, `updown.devlabs.uz` A/AAAA yozuvi shu serverga qaragan.
+Server talabi: Docker + Compose plugin, hostda ishlayotgan Caddy, mavjud PostgreSQL serveri va `updown.devlabs.uz` DNS yozuvi shu serverga qaragan. Azure NSG’da TCP 80/443 ochiq bo'lsin.
 
 ```bash
 cp .env.example .env
@@ -27,7 +28,7 @@ docker compose exec web python manage.py createsuperuser          # admin panel 
 docker compose exec web python manage.py set_webhook https://updown.devlabs.uz/api/v1/bot/webhook/
 ```
 
-Compose PostgreSQL konteynerini yaratmaydi. Serverdagi `/opt/postgres` Compose bilan birga ishlaganda, backend `shared_db_net` tarmog'i orqali `shared_postgres:5432` ga ulanadi. `.env` dagi `DB_NAME`, `DB_USER` va `DB_PASSWORD` ni UpDown uchun ajratilgan baza/foydalanuvchiga moslang; boshqa PostgreSQL host ishlatilsa, `DB_HOST` va `DB_PORT` ni moslang. PostgreSQL Docker tarmog'idan keladigan ulanishlarga ruxsat berishi (`listen_addresses`, `pg_hba.conf` va firewall) kerak.
+Compose PostgreSQL konteynerini yaratmaydi. Serverdagi `/opt/postgres` Compose bilan birga ishlaganda, backend `shared_db_net` tarmog'i orqali `shared_postgres:5432` ga ulanadi. `.env` dagi `DB_NAME`, `DB_USER` va `DB_PASSWORD` UpDown uchun ajratilgan; boshqa PostgreSQL host ishlatilsa, `DB_HOST` va `DB_PORT` ni moslang. Host Caddy `/etc/caddy/Caddyfile` da `updown.devlabs.uz` uchun `/api/*` va `/admin/*` ni `127.0.0.1:18000` ga, `/static/*` ni `127.0.0.1:8082` ga, qolganini `127.0.0.1:13000` ga yo'naltirishi kerak. TLS sertifikatini host Caddy boshqaradi.
 
 Tekshirish: `https://updown.devlabs.uz` (landing), `https://updown.devlabs.uz/api/v1/health/` (`{"status": "ok"}`),
 botga `/start` yuboring va kodni saytda kiriting.
